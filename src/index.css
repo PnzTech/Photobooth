@@ -1,0 +1,228 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-space-grotesk: "Space Grotesk", sans-serif;
+  --font-plus-jakarta: "Plus Jakarta Sans", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+  --font-impact: "Impact", sans-serif;
+
+  --transition-custom: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  --animate-camera-flash: camera-flash 0.5s ease-out forwards;
+  --animate-beep-ping: beep-ping 1s ease-out infinite;
+}
+
+@keyframes camera-flash {
+  0% {
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+    background-color: rgb(255, 255, 255);
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes beep-ping {
+  0% {
+    transform: scale(0.9);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(1.4);
+    opacity: 0;
+  }
+}
+
+:root {
+  --bg-color: #FFFFFF;
+  --panel-color: #F8FAFC;
+  --accent-color: #0F172A;
+  --accent-foreground: #FFFFFF;
+  --border-color: #E2E8F0;
+  --text-main: #0F172A;
+  --text-muted: #64748B;
+  transition: background-color 0.5s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.5s cubic-bezier(0.16, 1, 0.3, 1), color 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.dark {
+  --bg-color: #090B0F;
+  --panel-color: #12151D;
+  --accent-color: #E2C799;
+  --accent-foreground: #090B0F;
+  --border-color: #222634;
+  --text-main: #F4F4F6;
+  --text-muted: #8E9BAF;
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  margin: 0;
+  padding: 0;
+}
+
+.asymmetric-pill {
+  border-radius: 24px 4px 24px 4px;
+}
+
+/* Bracket-corner definitions extracted from Elegant Dark guidelines */
+.bracket-corner::before {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  width: 24px;
+  height: 24px;
+  border-top: 3px solid var(--accent-color);
+  border-left: 3px solid var(--accent-color);
+  z-index: 10;
+}
+
+.bracket-corner::after {
+  content: '';
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  width: 24px;
+  height: 24px;
+  border-top: 3px solid var(--accent-color);
+  border-right: 3px solid var(--accent-color);
+  z-index: 10;
+}
+
+.bracket-bottom::before {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: -2px;
+  width: 24px;
+  height: 24px;
+  border-bottom: 3px solid var(--accent-color);
+  border-left: 3px solid var(--accent-color);
+  z-index: 10;
+}
+
+.bracket-bottom::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  right: -2px;
+  width: 24px;
+  height: 24px;
+  border-bottom: 3px solid var(--accent-color);
+  border-right: 3px solid var(--accent-color);
+  z-index: 10;
+}
+
+/* Custom Web Range Sliders styled elegantly */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+  width: 100%;
+}
+
+input[type="range"]::-webkit-slider-runnable-track {
+  background: var(--border-color);
+  border-radius: 9999px;
+  height: 6px;
+  transition: var(--transition-custom);
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  background-color: var(--text-main);
+  border: 1px solid var(--bg-color);
+  border-radius: 50%;
+  height: 16px;
+  width: 16px;
+  margin-top: -5px;
+  transition: transform 0.1s ease, background-color 0.3s ease;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+input[type="range"]::-webkit-slider-thumb:hover {
+  transform: scale(1.2);
+}
+
+input[type="range"]:focus::-webkit-slider-runnable-track {
+  background-color: var(--text-muted);
+}
+
+/* Custom Scrollbar for Horizontal Gallery and Lists */
+.custom-scrollbar::-webkit-scrollbar {
+  height: 6px;
+  width: 6px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+  border-radius: 8px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
+
+/* Corner bracket styles for camera focus lines */
+.corner-bracket-tl {
+  border-top: 3px solid var(--text-main);
+  border-left: 3px solid var(--text-main);
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  width: 24px;
+  height: 24px;
+}
+
+.corner-bracket-tr {
+  border-top: 3px solid var(--text-main);
+  border-right: 3px solid var(--text-main);
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 24px;
+  height: 24px;
+}
+
+.corner-bracket-bl {
+  border-bottom: 3px solid var(--text-main);
+  border-left: 3px solid var(--text-main);
+  position: absolute;
+  bottom: 16px;
+  left: 16px;
+  width: 24px;
+  height: 24px;
+}
+
+.corner-bracket-br {
+  border-bottom: 3px solid var(--text-main);
+  border-right: 3px solid var(--text-main);
+  position: absolute;
+  bottom: 16px;
+  right: 16px;
+  width: 24px;
+  height: 24px;
+}
+
+/* Easing support class */
+.smooth-all {
+  transition: var(--transition-custom);
+}
+
+/* High contrast white flash */
+.flash-active {
+  animation: camera-flash 0.5s ease-out forwards;
+}

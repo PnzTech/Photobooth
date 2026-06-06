@@ -1,0 +1,6 @@
+{
+  "name": "PnzTech",
+  "description": "Premium personal photobooth client with layouts, filters, drag reordering, background effects, adjustments, custom layers, and QR exports.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
